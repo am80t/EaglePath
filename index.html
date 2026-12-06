@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- EaglePath patched build: WinAnsi-safe PDF text; obsolete hosting control removed. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -2453,9 +2454,10 @@
       throw new Error("Browser compression helper unavailable");
     }
 
-    // Standard PDF fonts in pdf-lib use WinAnsi. Normalize user-entered and
-    // generated text before passing it to those fonts so Unicode punctuation
-    // and unsupported symbols cannot abort the entire PDF export.
+    // pdf-lib StandardFonts.Helvetica and HelveticaBold use WinAnsi encoding.
+    // Restrict all dynamic PDF text to printable ASCII after transliteration.
+    // This is deliberately stricter than Latin-1: several Unicode/C1 characters
+    // are not representable in WinAnsi and can otherwise abort PDF generation.
     function toWinAnsiSafeText(value) {
       if (value === undefined || value === null) return "";
       const replacements = {
@@ -2463,15 +2465,17 @@
         "\u201C": '"', "\u201D": '"', "\u201E": '"', "\u201F": '"',
         "\u2013": "-", "\u2014": "-", "\u2212": "-",
         "\u2022": "-", "\u2026": "...", "\u00A0": " ",
-        "\u2122": "(TM)", "\u00AE": "(R)", "\u00A9": "(C)"
+        "\u2122": "(TM)", "\u00AE": "(R)", "\u00A9": "(C)",
+        "\u00A7": "Section ", "\u00B0": " degrees "
       };
-      let text = String(value).replace(/[\u2018-\u201F\u2212\u2022\u2026\u00A0\u2122\u00AE\u00A9]/g,
+      let text = String(value).replace(/[\u2018-\u201F\u2212\u2022\u2026\u00A0\u2122\u00AE\u00A9\u00A7\u00B0]/g,
         ch => replacements[ch] || " ");
-      text = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-      return Array.from(text, ch => {
-        const code = ch.charCodeAt(0);
-        return (code >= 32 && code <= 255) ? ch : " ";
-      }).join("").replace(/[ \t]+/g, " ").trim();
+      if (typeof text.normalize === "function") {
+        text = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+      }
+      // Only printable ASCII (0x20-0x7E) is passed to the built-in PDF fonts.
+      // Unsupported symbols and control characters become spaces, never errors.
+      return text.replace(/[^\x20-\x7E]/g, " ").replace(/[ \t]+/g, " ").trim();
     }
 
     function drawPdfText(page, value, options) {
