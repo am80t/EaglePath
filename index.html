@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- EaglePath patched build: WinAnsi-safe PDF text; obsolete hosting control removed. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -102,6 +101,10 @@
         <button type="button" onclick="openMobileInstallModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/20 transition flex items-center gap-1.5" title="Use as a native web app on iOS (iPhone/iPad) and Android">
           <i data-lucide="smartphone" class="w-3.5 h-3.5 text-amber-200"></i>
           <span>iOS / Android App</span>
+        </button>
+        <button type="button" onclick="openDeployGuideModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/20 transition flex items-center gap-1.5" title="Step-by-step browser-only GitHub Pages deployment instructions">
+          <i data-lucide="cloud" class="w-3.5 h-3.5 text-purple-200"></i>
+          <span>Host Online</span>
         </button>
         <button type="button" onclick="generateAndDownloadPDF('full_packet', true)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-md transition flex items-center gap-1.5">
           <i data-lucide="file-check-2" class="w-4 h-4"></i>
@@ -1137,6 +1140,73 @@
     </div>
   </div>
 
+  <!-- ==================== BROWSER-ONLY GITHUB PAGES DEPLOYMENT GUIDE MODAL ==================== -->
+  <div id="deployGuideModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="cloud" class="w-5 h-5 text-amber-300"></i>
+          <h3 class="font-bold text-sm">Browser-Only GitHub Pages Hosting Guide (Zero Terminal Commands Needed)</h3>
+        </div>
+        <button type="button" onclick="closeDeployGuideModal()" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="font-medium text-slate-900">
+          Because EaglePath Studio is a single self-contained HTML file with the official Scouting America Form 512-728 embedded inside, you can host it for free on <strong>GitHub Pages</strong> using only your web browser:
+        </p>
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Step 1: Download Your GitHub Pages Files (<code class="font-mono">index.html</code>, <code class="font-mono">logo.png</code> &amp; <code class="font-mono">manifest.json</code>)</p>
+            <p class="text-xs text-slate-600 mt-1">
+              Download the self-contained <code class="font-mono font-bold">index.html</code> (which already embeds the logo and PDF form inside) plus the standalone <code class="font-mono font-bold">logo.png</code> and <code class="font-mono font-bold">manifest.json</code> files to upload to your GitHub repository:
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+              <button type="button" onclick="downloadStandaloneIndexHTML()" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
+                <i data-lucide="code-2" class="w-4 h-4"></i>
+                <span>Download index.html for GitHub Pages</span>
+              </button>
+              <button type="button" onclick="downloadLogoPNGFile()" class="px-3.5 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5">
+                <i data-lucide="image" class="w-4 h-4"></i>
+                <span>2. Download logo.png</span>
+              </button>
+              <button type="button" onclick="downloadManifestJSONFile()" class="px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition inline-flex items-center gap-1.5">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>3. Download manifest.json</span>
+              </button>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Step 2: Create a Public GitHub Repository in Your Browser</p>
+            <p class="text-xs text-slate-600 mt-1">
+              1. Go to <strong>github.com/new</strong> in your browser.<br/>
+              2. Under <strong>Repository name</strong>, type <code class="font-mono bg-white px-1 rounded border">eaglepath</code>.<br/>
+              3. Leave visibility set to <strong>Public</strong> (required for free GitHub Pages).<br/>
+              4. Check <strong>Add a README file</strong> and click the green <strong>Create repository</strong> button.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Step 3: Upload <code class="font-mono">index.html</code> in the GitHub Web UI</p>
+            <p class="text-xs text-slate-600 mt-1">
+              1. Inside your new <code class="font-mono">eaglepath</code> repository page, click <strong>Add file → Upload files</strong>.<br/>
+              2. Drag and drop the <code class="font-mono font-bold">index.html</code> file from your Downloads folder.<br/>
+              3. Click the green <strong>Commit changes</strong> button at the bottom.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Step 4: Turn On GitHub Pages</p>
+            <p class="text-xs text-slate-600 mt-1">
+              1. Click the <strong>Settings</strong> tab at the top of your repository.<br/>
+              2. In the left sidebar, click <strong>Pages</strong> (under "Code and automation").<br/>
+              3. Under <strong>Build and deployment → Branch</strong>, change the dropdown from <strong>None</strong> to <strong>main</strong>, leave the folder as <strong>/ (root)</strong>, and click <strong>Save</strong>.<br/>
+              4. Wait about 60 seconds and refresh that Pages settings screen—your live link (<code class="font-mono">https://&lt;your-username&gt;.github.io/eaglepath/</code>) will appear at the top!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== IOS & ANDROID MOBILE WEB APP (PWA) INSTALL MODAL ==================== -->
   <div id="mobileInstallModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -2364,6 +2434,16 @@
       showToast("Loaded sample compliant Eagle Scout Application packet");
     }
 
+    function openDeployGuideModal() {
+      const m = document.getElementById("deployGuideModal");
+      if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
+    }
+
+    function closeDeployGuideModal() {
+      const m = document.getElementById("deployGuideModal");
+      if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+    }
+
     function closePdfPreviewModal() {
       const m = document.getElementById("pdfPreviewModal");
       if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
@@ -2454,34 +2534,6 @@
       throw new Error("Browser compression helper unavailable");
     }
 
-    // pdf-lib StandardFonts.Helvetica and HelveticaBold use WinAnsi encoding.
-    // Restrict all dynamic PDF text to printable ASCII after transliteration.
-    // This is deliberately stricter than Latin-1: several Unicode/C1 characters
-    // are not representable in WinAnsi and can otherwise abort PDF generation.
-    function toWinAnsiSafeText(value) {
-      if (value === undefined || value === null) return "";
-      const replacements = {
-        "\u2018": "'", "\u2019": "'", "\u201A": "'", "\u201B": "'",
-        "\u201C": '"', "\u201D": '"', "\u201E": '"', "\u201F": '"',
-        "\u2013": "-", "\u2014": "-", "\u2212": "-",
-        "\u2022": "-", "\u2026": "...", "\u00A0": " ",
-        "\u2122": "(TM)", "\u00AE": "(R)", "\u00A9": "(C)",
-        "\u00A7": "Section ", "\u00B0": " degrees "
-      };
-      let text = String(value).replace(/[\u2018-\u201F\u2212\u2022\u2026\u00A0\u2122\u00AE\u00A9\u00A7\u00B0]/g,
-        ch => replacements[ch] || " ");
-      if (typeof text.normalize === "function") {
-        text = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-      }
-      // Only printable ASCII (0x20-0x7E) is passed to the built-in PDF fonts.
-      // Unsupported symbols and control characters become spaces, never errors.
-      return text.replace(/[^\x20-\x7E]/g, " ").replace(/[ \t]+/g, " ").trim();
-    }
-
-    function drawPdfText(page, value, options) {
-      page.drawText(toWinAnsiSafeText(value), options);
-    }
-
     async function generateAndDownloadPDF(mode, showPreviewModal) {
       try {
         showToast("Generating official Scouting America Form 512-728 PDF...");
@@ -2496,7 +2548,7 @@
             const field = form.getTextField(fieldName);
             if (field) {
               if (fontSize) field.setFontSize(fontSize);
-              field.setText(toWinAnsiSafeText(val));
+              field.setText(val ? String(val) : "");
             }
           } catch (err) {}
         };
@@ -2683,11 +2735,11 @@
       const muted = PDFLib.rgb(0.4, 0.45, 0.52);
 
       page.drawRectangle({ x: 36, y: 724, width: 540, height: 38, color: navy });
-      drawPdfText(page, "EAGLE SCOUT RANK APPLICATION — REQUIRED ATTACHMENT (PAGE 3)", { x: 48, y: 745, size: 11, font: helvBold, color: PDFLib.rgb(1, 1, 1) });
-      drawPdfText(page, `Applicant: ${appState.fullName || "N/A"}   |   Unit: ${appState.unitType || "Troop"} ${appState.unitNo || ""}   |   BSA PID: ${appState.pidNo || "N/A"}`, { x: 48, y: 731, size: 8.5, font: helvFont, color: PDFLib.rgb(0.9, 0.94, 1) });
+      page.drawText("EAGLE SCOUT RANK APPLICATION — REQUIRED ATTACHMENT (PAGE 3)", { x: 48, y: 745, size: 11, font: helvBold, color: PDFLib.rgb(1, 1, 1) });
+      page.drawText(`Applicant: ${appState.fullName || "N/A"}   |   Unit: ${appState.unitType || "Troop"} ${appState.unitNo || ""}   |   BSA PID: ${appState.pidNo || "N/A"}`, { x: 48, y: 731, size: 8.5, font: helvFont, color: PDFLib.rgb(0.9, 0.94, 1) });
 
       let y = 702;
-      drawPdfText(page, "1. STATEMENT OF AMBITIONS AND LIFE PURPOSE", { x: 36, y, size: 10.5, font: helvBold, color: crimson });
+      page.drawText("1. STATEMENT OF AMBITIONS AND LIFE PURPOSE", { x: 36, y, size: 10.5, font: helvBold, color: crimson });
       y -= 6;
       page.drawLine({ start: { x: 36, y }, end: { x: 576, y }, thickness: 1, color: crimson });
       y -= 16;
@@ -2698,32 +2750,32 @@
         const lines = wrapText(para, helvFont, 9.5, 535);
         for (const line of lines) {
           if (y < 330) break;
-          drawPdfText(page, line, { x: 38, y, size: 9.5, font: helvFont, color: slate });
+          page.drawText(line, { x: 38, y, size: 9.5, font: helvFont, color: slate });
           y -= 13.5;
         }
         y -= 6;
       }
 
       y = Math.min(y - 10, 360);
-      drawPdfText(page, "2. POSITIONS HELD, LEADERSHIP DEMONSTRATED, HONORS & AWARDS RECEIVED", { x: 36, y, size: 10.5, font: helvBold, color: crimson });
+      page.drawText("2. POSITIONS HELD, LEADERSHIP DEMONSTRATED, HONORS & AWARDS RECEIVED", { x: 36, y, size: 10.5, font: helvBold, color: crimson });
       y -= 6;
       page.drawLine({ start: { x: 36, y }, end: { x: 576, y }, thickness: 1, color: crimson });
       y -= 14;
-      drawPdfText(page, "(Religious Institution, School, Camp, Community, and Other Organizations — per Page 2 Certification Instructions)", { x: 36, y, size: 8, font: helvFont, color: muted });
+      page.drawText("(Religious Institution, School, Camp, Community, and Other Organizations — per Page 2 Certification Instructions)", { x: 36, y, size: 8, font: helvFont, color: muted });
       y -= 16;
 
       const honors = Array.isArray(appState.honors) ? appState.honors : [];
       honors.forEach((h, idx) => {
         if (y < 85) return;
         page.drawRectangle({ x: 36, y: y - 34, width: 540, height: 42, color: PDFLib.rgb(0.96, 0.97, 0.99), borderColor: PDFLib.rgb(0.84, 0.87, 0.92), borderWidth: 0.7 });
-        drawPdfText(page, `${idx + 1}. [${h.category || "Organization"}] ${h.org || "Organization"}`, { x: 44, y: y - 6, size: 9, font: helvBold, color: navy });
-        drawPdfText(page, `Leadership Position / Service: ${h.role || "N/A"}`, { x: 44, y: y - 18, size: 8.5, font: helvFont, color: slate });
-        drawPdfText(page, `Honors & Awards Received: ${h.award || "N/A"}`, { x: 44, y: y - 30, size: 8.5, font: helvFont, color: slate });
+        page.drawText(`${idx + 1}. [${h.category || "Organization"}] ${h.org || "Organization"}`, { x: 44, y: y - 6, size: 9, font: helvBold, color: navy });
+        page.drawText(`Leadership Position / Service: ${h.role || "N/A"}`, { x: 44, y: y - 18, size: 8.5, font: helvFont, color: slate });
+        page.drawText(`Honors & Awards Received: ${h.award || "N/A"}`, { x: 44, y: y - 30, size: 8.5, font: helvFont, color: slate });
         y -= 50;
       });
 
       page.drawLine({ start: { x: 36, y: 48 }, end: { x: 576, y: 48 }, thickness: 0.6, color: muted });
-      drawPdfText(page, `Attached to Official Scouting America Eagle Scout Rank Application (Form 512-728) • Applicant: ${appState.fullName || ""}`, { x: 36, y: 36, size: 8, font: helvFont, color: muted });
+      page.drawText(`Attached to Official Scouting America Eagle Scout Rank Application (Form 512-728) • Applicant: ${appState.fullName || ""}`, { x: 36, y: 36, size: 8, font: helvFont, color: muted });
     }
 
     function appendPacketChecklistPage(pdfDoc, helvFont, helvBold) {
@@ -2734,38 +2786,37 @@
       const muted = PDFLib.rgb(0.4, 0.45, 0.52);
 
       page.drawRectangle({ x: 36, y: 724, width: 540, height: 38, color: navy });
-      drawPdfText(page, "EAGLE SCOUT PACKET COVER SHEET & PRE-SUBMISSION AUDIT (PAGE 4)", { x: 48, y: 745, size: 11, font: helvBold, color: PDFLib.rgb(1, 1, 1) });
-      drawPdfText(page, `Applicant: ${appState.fullName || "N/A"}   |   Unit: ${appState.unitType || "Troop"} ${appState.unitNo || ""}   |   Generated via EaglePath Studio`, { x: 48, y: 731, size: 8.5, font: helvFont, color: PDFLib.rgb(0.9, 0.94, 1) });
+      page.drawText("EAGLE SCOUT PACKET COVER SHEET & PRE-SUBMISSION AUDIT (PAGE 4)", { x: 48, y: 745, size: 11, font: helvBold, color: PDFLib.rgb(1, 1, 1) });
+      page.drawText(`Applicant: ${appState.fullName || "N/A"}   |   Unit: ${appState.unitType || "Troop"} ${appState.unitNo || ""}   |   Generated via EaglePath Studio`, { x: 48, y: 731, size: 8.5, font: helvFont, color: PDFLib.rgb(0.9, 0.94, 1) });
 
       const audit = evaluateAudit();
       let y = 700;
-      drawPdfText(page, "14-POINT SCOUTING AMERICA REQUIREMENT & PACKET VERIFICATION", { x: 36, y, size: 10, font: helvBold, color: navy });
+      page.drawText("14-POINT SCOUTING AMERICA REQUIREMENT & PACKET VERIFICATION", { x: 36, y, size: 10, font: helvBold, color: navy });
       y -= 16;
 
       audit.items.forEach((item, idx) => {
         if (y < 100) return;
         const badgeText = item.pass ? "[VERIFIED]" : "[CHECK]";
-        drawPdfText(page, `${idx + 1}. ${badgeText} ${item.title}`, { x: 40, y, size: 8.8, font: helvBold, color: item.pass ? green : PDFLib.rgb(0.7, 0.3, 0) });
+        page.drawText(`${idx + 1}. ${badgeText} ${item.title}`, { x: 40, y, size: 8.8, font: helvBold, color: item.pass ? green : PDFLib.rgb(0.7, 0.3, 0) });
         y -= 11.5;
-        drawPdfText(page, `    ${item.detail}`.slice(0, 108), { x: 44, y, size: 8, font: helvFont, color: slate });
+        page.drawText(`    ${item.detail}`.slice(0, 108), { x: 44, y, size: 8, font: helvFont, color: slate });
         y -= 15;
       });
 
       y -= 6;
-      drawPdfText(page, "REFERENCE LETTER TRACKING SUMMARY (REQUIREMENT 2)", { x: 36, y, size: 10, font: helvBold, color: navy });
+      page.drawText("REFERENCE LETTER TRACKING SUMMARY (REQUIREMENT 2)", { x: 36, y, size: 10, font: helvBold, color: navy });
       y -= 14;
       REF_PDF_MAP.forEach((meta, idx) => {
         const r = appState.references[idx] || {};
-        drawPdfText(page, `• ${meta.label}: ${r.name || "Not listed"} (${r.tel || ""}) — Status: ${r.status || "Not Requested"}`, { x: 42, y, size: 8.2, font: helvFont, color: slate });
+        page.drawText(`• ${meta.label}: ${r.name || "Not listed"} (${r.tel || ""}) — Status: ${r.status || "Not Requested"}`, { x: 42, y, size: 8.2, font: helvFont, color: slate });
         y -= 13;
       });
 
       page.drawLine({ start: { x: 36, y: 48 }, end: { x: 576, y: 48 }, thickness: 0.6, color: muted });
-      drawPdfText(page, "Ready for Unit Leader, Unit Committee, Local Council Registrar, and Eagle Scout Board of Review.", { x: 36, y: 36, size: 8, font: helvFont, color: muted });
+      page.drawText("Ready for Unit Leader, Unit Committee, Local Council Registrar, and Eagle Scout Board of Review.", { x: 36, y: 36, size: 8, font: helvFont, color: muted });
     }
 
     function wrapText(text, font, fontSize, maxWidth) {
-      text = toWinAnsiSafeText(text);
       const words = text.split(/\s+/);
       const lines = [];
       let currentLine = "";
@@ -2933,6 +2984,22 @@
       reader.readAsText(file);
     }
 
+    function downloadStandaloneIndexHTML() {
+      closeDeployGuideModal();
+      closePdfPreviewModal();
+      closeResetModal();
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("Downloaded clean index.html ready for GitHub Pages");
+    }
+
     function escapeHtml(str) {
       if (str === undefined || str === null) return "";
       return String(str)
@@ -2978,6 +3045,91 @@
         window.lucide.createIcons();
       }
     });
+  </script>
+
+  <!-- Floating Bottom-Left Feedback Bubble -->
+  <button type="button" onclick="openAwFeedbackModal()" class="no-print fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold shadow-lg border border-slate-700 transition hover:scale-105 cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <span>Feedback</span>
+  </button>
+
+  <div id="aw-fb-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3.5 text-left">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">Send EaglePath Feedback</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Share ideas, bug reports, or questions for EaglePath.</p>
+        </div>
+        <button type="button" onclick="closeAwFeedbackModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer font-bold text-base" title="Close">&times;</button>
+      </div>
+      <div>
+        <label for="aw-fb-type" class="block text-[11px] font-semibold text-slate-600 mb-1">Type</label>
+        <select id="aw-fb-type" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-slate-900">
+          <option value="Feedback / Idea">Feedback / Idea</option>
+          <option value="Question">Question</option>
+          <option value="Bug / Issue">Bug / Issue</option>
+        </select>
+      </div>
+      <div>
+        <label for="aw-fb-msg" class="block text-[11px] font-semibold text-slate-600 mb-1">Your Feedback or Question</label>
+        <textarea id="aw-fb-msg" rows="4" placeholder="What worked well, what confused you, or what feature would help?" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+      </div>
+      <div>
+        <label for="aw-fb-from" class="block text-[11px] font-semibold text-slate-600 mb-1">Your Name / Contact (Optional)</label>
+        <input id="aw-fb-from" type="text" placeholder="e.g., First name or email" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-slate-900" />
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <button type="button" onclick="submitAwGitHubIssue()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Submit on GitHub</button>
+        <button type="button" onclick="copyAwFeedback()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Copy Text</button>
+      </div>
+      <p id="aw-fb-status" class="text-[11px] text-emerald-700 font-semibold hidden"></p>
+    </div>
+  </div>
+
+  <script>
+    function openAwFeedbackModal() {
+      var m = document.getElementById('aw-fb-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('aw-fb-status').classList.add('hidden');
+    }
+    function closeAwFeedbackModal() {
+      var m = document.getElementById('aw-fb-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function buildAwPayload() {
+      var type = document.getElementById('aw-fb-type').value;
+      var msg = document.getElementById('aw-fb-msg').value.trim();
+      var from = document.getElementById('aw-fb-from').value.trim();
+      var title = '[' + type + '] EaglePath';
+      var parts = [msg || '(No message entered)', '', '---', 'App: EaglePath', 'Type: ' + type];
+      if (from) parts.push('From: ' + from);
+      return { title: title, body: parts.join('\n'), msg: msg };
+    }
+    function showAwStatus(text, isErr) {
+      var el = document.getElementById('aw-fb-status');
+      el.textContent = text;
+      el.className = 'text-[11px] font-semibold ' + (isErr ? 'text-rose-600' : 'text-emerald-700');
+      el.classList.remove('hidden');
+    }
+    function submitAwGitHubIssue() {
+      var p = buildAwPayload();
+      if (!p.msg) { showAwStatus('Please enter a message first.', true); return; }
+      var url = 'https://github.com/am80t/EaglePath/issues/new?title=' + encodeURIComponent(p.title) + '&body=' + encodeURIComponent(p.body);
+      window.open(url, '_blank', 'noopener');
+      showAwStatus('Opened pre-filled feedback form on GitHub!', false);
+    }
+    function copyAwFeedback() {
+      var p = buildAwPayload();
+      if (!p.msg) { showAwStatus('Please enter a message first.', true); return; }
+      var full = p.title + '\n\n' + p.body;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function() { showAwStatus('Copied feedback to clipboard!', false); }).catch(function() { showAwStatus('Select and copy your message above.', true); });
+      } else {
+        showAwStatus('Select and copy your message above.', true);
+      }
+    }
   </script>
 </body>
 </html>
